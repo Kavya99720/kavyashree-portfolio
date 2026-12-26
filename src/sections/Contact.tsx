@@ -1,6 +1,5 @@
 import { profile } from "../data/profile";
 import { Section } from "../components/Section";
-import { ResumeButton } from "../components/ResumeButton";
 
 export function Contact() {
   return (
@@ -30,7 +29,6 @@ export function Contact() {
             GitHub
           </a>
         </div>
-        <ResumeButton className="w-fit" />
       </div>
     </Section>
   );

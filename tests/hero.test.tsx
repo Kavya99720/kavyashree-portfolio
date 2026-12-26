@@ -15,16 +15,18 @@ describe("Hero section (FR-01, FR-11)", () => {
     ).toBeInTheDocument();
   });
 
-  it("has a Download Resume button linking to the public redacted PDF", () => {
+  it("has no Download Resume button for now (FR-11)", () => {
     render(<App />);
     const hero = document.getElementById("hero") as HTMLElement;
-    const link = within(hero).getByRole("link", {
-      name: /download resume/i,
-    });
-    expect(link).toHaveAttribute(
-      "href",
-      "/Kavyashree_CV_Resume_Public.pdf",
-    );
-    expect(link).toHaveAttribute("download");
+    expect(
+      within(hero).queryByRole("link", { name: /download resume/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows the profile photo with alt text (FR-15)", () => {
+    render(<App />);
+    const hero = document.getElementById("hero") as HTMLElement;
+    const photo = within(hero).getByRole("img", { name: "Kavyashree C V" });
+    expect(photo).toHaveAttribute("src", "/kavyashree.png");
   });
 });

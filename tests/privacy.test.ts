@@ -235,10 +235,9 @@ describe("Privacy: no phone number or address anywhere public (NFR-01, NFR-03)",
     ).toHaveLength(0);
   });
 
-  it("the public resume PDF's text contains no phone number or denylist match", async () => {
+  it("any PDF in public/ contains no phone number or denylist match", async () => {
     const denylist = await loadDenylist();
     const pdfFiles = await collectPdfFiles();
-    expect(pdfFiles.length).toBeGreaterThan(0);
 
     const findings: Finding[] = [];
     for (const pdfPath of pdfFiles) {

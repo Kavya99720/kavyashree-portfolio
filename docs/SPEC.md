@@ -10,7 +10,7 @@ gets an ID and a one-line acceptance test before any code is written for it.
 ## Requirements
 
 ### FR-01: Hero section
-- **Acceptance test:** Page loads showing name "Kavyashree C V", title "Generative AI & Agentic AI Engineer", and a "Download Resume" button, all above the fold.
+- **Acceptance test:** Page loads showing name "Kavyashree C V", title "Generative AI & Agentic AI Engineer", all above the fold.
 
 ### FR-02: About section
 - **Acceptance test:** About section renders the exact text "I'm a Generative AI and Agentic AI enthusiast. As a Generative AI intern at CellStrat, I design and test voice AI agents, and in my own projects I build AI agents, RAG pipelines and MCP servers that turn ideas into working apps. I learn fast, experiment constantly with tools like Claude Code, and I'm excited to grow as a Gen AI and Agentic AI engineer." with no phone number or address present. CGPA is not asserted here — it lives in Education (FR-08).
@@ -22,13 +22,13 @@ gets an ID and a one-line acceptance test before any code is written for it.
 - **Acceptance test:** Experience section lists both resume roles (CellStrat Data Science Intern, Mind Matrix Android Dev Intern) each with title, company, dates, and bullet points.
 
 ### FR-05: Projects section — full list
-- **Acceptance test:** Projects section renders all 5 resume projects (BillShield, AI-Powered Document Intelligence & Data Extraction Platform, Enterprise AI Operating System, AI Placement & Interview Prep Assistant Suite, Audio Notes Platform), each with title, tech tags, description, and a GitHub link.
+- **Acceptance test:** Projects section renders exactly these 6 projects, in order, each with a 2-3 line description and a "View on GitHub" link to its own repo (new tab, `rel="noopener noreferrer"`): Document Intelligence Platform, ResolveOps, BillShield, Enterprise AI Operating System, Interview Prep Assistant, Ransomware Detection & Prevention System (student project). The whole card is clickable, with no nested links.
 
 ### FR-06: Projects section — featured highlighting
-- **Acceptance test:** BillShield and the AI-Powered Document Intelligence & Data Extraction Platform render in visually larger/highlighted cards than the other 3 projects.
+- **Acceptance test:** Document Intelligence Platform and ResolveOps render in visually larger/highlighted cards than the other 4 projects.
 
-### FR-07: Projects section — live demo link
-- **Acceptance test:** The Document Intelligence Platform card includes a working "Live Demo" link to `doc-intelligence-platform-i72d.onrender.com` in addition to its GitHub link.
+### FR-07: Projects section — no live demo claims
+- **Acceptance test:** The site has no live-demo link, "deployed" claim or Render mention.
 
 ### FR-08: Education section
 - **Acceptance test:** Education section lists all 3 resume entries (B.E. CSE — Vemana Institute of Technology, Pre-University — SVVN PU College, SSLC — New Macaulay English School) with institution, dates, and score.
@@ -40,16 +40,19 @@ gets an ID and a one-line acceptance test before any code is written for it.
 - **Acceptance test:** Contact section renders exactly 3 links — email (`mailto:kavyashreecv2@gmail.com`), LinkedIn (`https://linkedin.com/in/kavyashree-cv-ai`), GitHub (`https://github.com/Kavya99720`) — with no phone number, no address, and no contact form present.
 
 ### FR-11: Resume download — Hero
-- **Acceptance test:** "Download Resume" button in the Hero section links to `/Kavyashree_CV_Resume_Public.pdf` and triggers a file download when clicked.
+- **Acceptance test:** Temporarily removed (decision 3): the Hero section has no "Download Resume" button.
 
 ### FR-12: Resume download — Contact
-- **Acceptance test:** "Download Resume" button in the Contact section links to `/Kavyashree_CV_Resume_Public.pdf` and triggers a file download when clicked.
+- **Acceptance test:** Temporarily removed (decision 3): the Contact section has no "Download Resume" button.
 
 ### FR-13: Light/dark theme toggle
 - **Acceptance test:** A visible toggle switches the site between dark (default) and light themes, and the chosen theme persists across a page reload.
 
 ### FR-14: Navigation
 - **Acceptance test:** A nav bar/menu links to each section (About, Skills, Experience, Projects, Education, Certifications, Contact) and clicking a link scrolls to that section.
+
+### FR-15: Profile photo
+- **Acceptance test:** The Hero section shows `public/kavyashree.png`, cropped to a circle (`object-fit: cover`), with alt text "Kavyashree C V", at a responsive size.
 
 ### NFR-01: No private contact details in public content
 - **Acceptance test:** A scan of all text files under `src/`, `public/`, `index.html` and the built output (plus the extracted text of every PDF in `public/`) finds zero phone-number patterns, address patterns, `tel:` links, or entries from `private/denylist.txt` if present.
@@ -58,7 +61,7 @@ gets an ID and a one-line acceptance test before any code is written for it.
 - **Acceptance test:** `git diff` and file-modified timestamps show no writes to any file under `private/` during the build of this feature.
 
 ### NFR-03: Resume PDF served is the redacted copy
-- **Acceptance test:** Both Download Resume links resolve to `public/Kavyashree_CV_Resume_Public.pdf`; opening the downloaded file shows no phone number.
+- **Acceptance test:** Temporarily (decision 3): no resume PDF is in `public/`. Any PDF added there must show no phone number.
 
 ### NFR-04: Responsive layout
 - **Acceptance test:** All sections render without horizontal scroll or overlapping content at 375px (mobile), 768px (tablet), and 1440px (desktop) viewport widths.
@@ -90,6 +93,7 @@ gets an ID and a one-line acceptance test before any code is written for it.
 | FR-12 | `tests/contact.test.tsx` |
 | FR-13 | `tests/theme-toggle.test.tsx` |
 | FR-14 | `tests/nav.test.tsx` |
+| FR-15 | `tests/hero.test.tsx` |
 | NFR-01 | `tests/privacy.test.ts` (content scan) |
 | NFR-02 | manual check during review (`git status`/`git diff` on `private/`) |
 | NFR-03 | `tests/privacy.test.ts` |

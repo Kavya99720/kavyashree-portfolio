@@ -46,7 +46,6 @@ test("all interactive elements are reachable via Tab in logical order", async ({
     { role: "link", name: /certifications/i },
     { role: "link", name: /contact/i },
     { role: "button", name: /switch to (light|dark) theme/i },
-    { role: "link", name: /download resume/i },
   ];
 
   for (const expected of expectedRoles) {

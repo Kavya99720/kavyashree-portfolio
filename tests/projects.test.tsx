@@ -2,71 +2,51 @@ import { describe, it, expect } from "vitest";
 import { render, within } from "@testing-library/react";
 import App from "../src/App";
 
+const expected: [string, string][] = [
+  ["Document Intelligence Platform", "https://github.com/Kavya99720/doc-intelligence-platform"],
+  ["ResolveOps", "https://github.com/Kavya99720/resolveops"],
+  ["BillShield", "https://github.com/Kavya99720/billshield"],
+  ["Enterprise AI Operating System", "https://github.com/Kavya99720/enterprise-ai-operating-system"],
+  ["Interview Prep Assistant", "https://github.com/Kavya99720/interview-prep-assistant-suite"],
+  [
+    "Ransomware Detection & Prevention System (student project)",
+    "https://github.com/Kavya99720/Ransomeware-detection-and-prevention-system",
+  ],
+];
+
+function getCards() {
+  render(<App />);
+  const projects = document.getElementById("projects") as HTMLElement;
+  return within(projects).getAllByTestId("project-card");
+}
+
 describe("Projects section (FR-05, FR-06, FR-07)", () => {
-  it("renders all 5 projects with a GitHub link each", () => {
-    render(<App />);
-    const projects = document.getElementById("projects") as HTMLElement;
-    expect(projects).toBeInTheDocument();
-
-    const expected: Record<string, string> = {
-      "BillShield": "https://github.com/Kavya99720/billshield",
-      "AI-Powered Document Intelligence & Data Extraction Platform":
-        "https://github.com/Kavya99720/doc-intelligence-platform",
-      "Enterprise AI Operating System": "https://github.com/Kavya99720/enterprise-ai-operating-system",
-      "AI Placement & Interview Prep Assistant Suite":
-        "https://github.com/Kavya99720/interview-prep-assistant-suite",
-      "Audio Notes Platform": "https://github.com/Kavya99720/gnani-audio-notes",
-    };
-
-    const cards = within(projects).getAllByTestId("project-card");
-    expect(cards).toHaveLength(5);
-
-    for (const [titlePart, githubUrl] of Object.entries(expected)) {
-      const card = cards.find((c) => c.textContent?.includes(titlePart));
-      expect(card, `card for "${titlePart}" not found`).toBeTruthy();
-      const githubLink = within(card!).getByRole("link", { name: /github/i });
-      expect(githubLink).toHaveAttribute("href", githubUrl);
-    }
-  });
-
-  it("marks exactly BillShield and the Document Intelligence Platform as featured", () => {
-    render(<App />);
-    const projects = document.getElementById("projects") as HTMLElement;
-    const cards = within(projects).getAllByTestId("project-card");
-
-    const featured = cards.filter(
-      (c) => c.getAttribute("data-featured") === "true",
+  it("renders exactly the 6 projects in order", () => {
+    const titles = getCards().map(
+      (card) => within(card).getByRole("heading", { level: 3 }).textContent,
     );
-    expect(featured).toHaveLength(2);
-
-    const featuredTitles = featured.map((c) => c.textContent).join(" | ");
-    expect(featuredTitles).toMatch(/BillShield/);
-    expect(featuredTitles).toMatch(/Document Intelligence/);
+    expect(titles).toEqual(expected.map(([title]) => title));
   });
 
-  it("shows a Live Demo link only on the Document Intelligence Platform", () => {
-    render(<App />);
-    const projects = document.getElementById("projects") as HTMLElement;
-    const cards = within(projects).getAllByTestId("project-card");
-
-    const docIntelCard = cards.find((c) =>
-      c.textContent?.includes("Document Intelligence"),
-    )!;
-    const liveLink = within(docIntelCard).getByRole("link", {
-      name: /live demo/i,
+  it("gives each card one View on GitHub link to its own repo, in a new tab", () => {
+    getCards().forEach((card, i) => {
+      const links = within(card).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveTextContent("View on GitHub");
+      expect(links[0]).toHaveAttribute("href", expected[i][1]);
+      expect(links[0]).toHaveAttribute("target", "_blank");
+      expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
     });
-    expect(liveLink).toHaveAttribute(
-      "href",
-      "https://doc-intelligence-platform-i72d.onrender.com",
-    );
-    expect(liveLink).toHaveAttribute("target", "_blank");
-    expect(liveLink).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
 
-    const otherCards = cards.filter((c) => c !== docIntelCard);
-    for (const card of otherCards) {
-      expect(
-        within(card).queryByRole("link", { name: /live demo/i }),
-      ).not.toBeInTheDocument();
-    }
+  it("marks exactly the first two projects as featured", () => {
+    const featured = getCards().map((c) => c.getAttribute("data-featured") === "true");
+    expect(featured).toEqual([true, true, false, false, false, false]);
+  });
+
+  it("has no live demo, deployment or Render claims anywhere on the page", () => {
+    render(<App />);
+    expect(document.body.textContent).not.toMatch(/live demo|deployed|\bRender\b|gnani|audio notes/i);
+    expect(document.body.innerHTML).not.toMatch(/onrender\.com|gnani/i);
   });
 });
