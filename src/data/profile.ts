@@ -14,8 +14,7 @@ export interface ProjectEntry {
   title: string;
   stack: string[];
   github: string;
-  live?: string;
-  bullets: string[];
+  description: string;
   featured: boolean;
 }
 
@@ -106,7 +105,6 @@ export const profile: Profile = {
         "Pytest",
         "Vitest",
         "Playwright",
-        "Render",
         "Railway",
         "Firebase",
         "Claude Code",
@@ -135,52 +133,50 @@ export const profile: Profile = {
   ],
   projects: [
     {
-      title: "BillShield — AI Hospital Bill Auditor",
-      stack: ["FastAPI", "React", "TypeScript", "SQLite", "MCP"],
-      github: "https://github.com/Kavya99720/billshield",
-      bullets: [
-        "Rules engine flags hospital overcharges against rate schedules and policy clauses with citations; drafts dispute letters.",
-        "Human-in-the-loop review with four-eyes rule, scrypt-hashed accounts, signed session cookies, CSRF and login lockout.",
-        "Read-only MCP server with PHI masking for AI agents; 99 Pytest + 43 Vitest + Playwright end-to-end tests.",
-      ],
-      featured: true,
-    },
-    {
-      title: "AI-Powered Document Intelligence & Data Extraction Platform",
+      title: "Document Intelligence Platform",
       stack: ["FastAPI", "Groq", "PostgreSQL", "Docker"],
       github: "https://github.com/Kavya99720/doc-intelligence-platform",
-      live: "https://doc-intelligence-platform-i72d.onrender.com",
-      bullets: [
-        "OCR (PyMuPDF + Tesseract) + LLM structured extraction for invoices and contracts, validated by a business-rules engine.",
-        "Field-level confidence scoring, human-review flagging and PostgreSQL audit trail; Streamlit dashboard, deployed on Render.",
-      ],
+      description:
+        "Invoice data extraction with human review, backed by 212 automated tests. On a small synthetic set of 25 fictional invoices (15 dev, 10 held-out), no field was wrong.",
       featured: true,
     },
     {
-      title: "Enterprise AI Operating System — Multi-Agent Orchestration",
+      title: "ResolveOps",
+      stack: [],
+      github: "https://github.com/Kavya99720/resolveops",
+      description:
+        "LLM ops and evaluation for e-commerce support agents: the model proposes, a plain-Python gateway decides, a human approves risky cases. No unsafe action executed in 163 scored frozen runs; prompt-injection detector at 95% precision and 81% recall on a held-out set.",
+      featured: true,
+    },
+    {
+      title: "BillShield",
+      stack: ["FastAPI", "React", "TypeScript", "SQLite", "MCP"],
+      github: "https://github.com/Kavya99720/billshield",
+      description:
+        "Hospital bill auditor using RAG, a ReAct agent and MCP. A rules engine computes every amount; the LLM only explains.",
+      featured: false,
+    },
+    {
+      title: "Enterprise AI Operating System",
       stack: ["FastAPI", "PostgreSQL", "React", "Groq"],
       github: "https://github.com/Kavya99720/enterprise-ai-operating-system",
-      bullets: [
-        "Custom (non-LangChain) agent/provider architecture: agent selection, LLM execution, retries and execution history.",
-      ],
+      description:
+        "Routes tasks to research, planning or execution agents, with document retrieval; 96 backend tests. On fictional held-out data, the right chunk ranked first for 13 of 16 questions (top 3 for all 16) and keyword routing was right for 18 of 20 tasks.",
       featured: false,
     },
     {
-      title: "AI Placement & Interview Prep Assistant Suite",
+      title: "Interview Prep Assistant",
       stack: ["FastAPI", "Groq", "Pytest"],
       github: "https://github.com/Kavya99720/interview-prep-assistant-suite",
-      bullets: [
-        "RAG pipeline, ReAct agent and MCP server built from scratch with rule-based fallbacks and Pytest suites.",
-      ],
+      description:
+        "RAG, a ReAct agent and an MCP server in one app sharing one note index; 160 tests, CI passing. On small fictional held-out sets, the right chunk ranked first for 9 of 12 questions (top 3 for all 12) and the rule-based agent chose the right tool and input for 9 of 10.",
       featured: false,
     },
     {
-      title: "Audio Notes Platform",
-      stack: ["FastAPI", "Gnani ASR", "Groq", "Railway"],
-      github: "https://github.com/Kavya99720/gnani-audio-notes",
-      bullets: [
-        "Audio upload to speech-to-text transcript and LLM summary, with progress states and error handling; deployed live.",
-      ],
+      title: "Ransomware Detection & Prevention System (student project)",
+      stack: [],
+      github: "https://github.com/Kavya99720/Ransomeware-detection-and-prevention-system",
+      description: "Student project on detecting and preventing ransomware.",
       featured: false,
     },
   ],

@@ -26,13 +26,11 @@ describe("Contact section (FR-10, FR-12)", () => {
     expect(contact.textContent).not.toMatch(/\+91/);
   });
 
-  it("has a Download Resume button linking to the public redacted PDF", () => {
+  it("has no Download Resume button for now (FR-12)", () => {
     render(<App />);
     const contact = document.getElementById("contact") as HTMLElement;
-    const link = within(contact).getByRole("link", {
-      name: /download resume/i,
-    });
-    expect(link).toHaveAttribute("href", "/Kavyashree_CV_Resume_Public.pdf");
-    expect(link).toHaveAttribute("download");
+    expect(
+      within(contact).queryByRole("link", { name: /download resume/i }),
+    ).not.toBeInTheDocument();
   });
 });

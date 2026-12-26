@@ -9,7 +9,7 @@
   **Decision:** Hero, About, Skills, Experience, Projects, Education, Certifications, Contact.
 
 - **Question:** Which projects should be featured, and how prominently?
-  **Decision:** All 5 resume projects shown. BillShield and the AI-Powered Document Intelligence & Data Extraction Platform are featured/highlighted (larger cards); the remaining 3 (Enterprise AI Operating System, AI Placement & Interview Prep Assistant Suite, Audio Notes Platform) get standard cards.
+  **Decision:** Superseded by decision 2 below.
 
 - **Question:** What visual design/aesthetic?
   **Decision:** Dark, modern dev-portfolio style — dark background, accent color, monospace/code touches, with a light mode toggle.
@@ -31,3 +31,19 @@
 
 - **Question:** What should the Contact section include?
   **Decision:** Email, LinkedIn, and GitHub links only — no phone, no address, no contact form.
+
+## 2. Projects and profile photo update (2026-12-26)
+
+- **Question:** Which projects are shown?
+  **Decision:** Six, in this order: Document Intelligence Platform, ResolveOps, BillShield, Enterprise AI Operating System, Interview Prep Assistant, Ransomware Detection & Prevention System (student project). The first two are featured. Project text comes from the owner's facts, not the resume.
+
+- **Question:** Live demos?
+  **Decision:** No live-demo links, "deployed" claims or Render mentions on the site.
+
+- **Question:** Profile photo?
+  **Decision:** `public/kavyashree.png`, shown in the Hero section.
+
+## 3. Resume download removed for now (2026-12-26)
+
+- **Question:** What happens to the resume download?
+  **Decision:** Temporarily remove both "Download Resume" buttons and `public/Kavyashree_CV_Resume_Public.pdf`. `ResumeButton` and `resumeUrl` are kept so the download can be restored.
